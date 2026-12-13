@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#7a0f1a">
+  <title>Super Admin | SINTALA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="superadmin.css">
+</head>
+<style>
+  /* Inactive account status badge */
+  .pill.inactive {
+    background: #fce8e8;
+    color: #a12626;
+  }
+
+  /* Account management actions */
+  .sa-actions {
+    flex-wrap: wrap;
+    row-gap: 8px;
+  }
+
+  .grade-record-filters {
+  display: grid;
+  grid-template-columns: 180px 180px minmax(0, 1fr);
+  align-items: end;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.grade-record-filters label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  font-weight: 500;
+}
+
+.grade-record-filters select {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  height: 44px;
+  box-sizing: border-box;
+  text-overflow: ellipsis;
+}
+
+@media (max-width: 768px) {
+  .grade-record-filters {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.appointment-filters {
+  display: grid;
+  grid-template-columns:
+    minmax(0, 1.5fr)
+    minmax(0, 1fr)
+    minmax(0, 1.3fr)
+    minmax(0, 1fr)
+    minmax(0, 1fr);
+  align-items: end;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.appointment-filters label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  font-weight: 500;
+}
+
+.appointment-filters input,
+.appointment-filters select {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  height: 44px;
+  box-sizing: border-box;
+  text-overflow: ellipsis;
+}
+
+@media (max-width: 1100px) {
+  .appointment-filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .appointment-filters {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+</style>
+<body>
+<div class="app" id="appShell">
+  <aside class="sidebar">
+    <a class="brand" href="superadmin.html"><span class="brand-copy"><strong>SINTALA</strong><small>Guiding Every Iskolar Forward</small></span></a>
+    <div class="sa-workspace-label">SYSTEM WORKSPACE</div>
+    <nav class="nav" aria-label="Super Admin navigation">
+      <button class="nav-item active" data-view="overview"><span class="nav-icon">▦</span><span>Overview</span></button>
+      <button class="nav-item" data-view="accounts"><span class="nav-icon">♙</span><span>Account Management</span></button>
+      <button class="nav-item" data-view="academic"><span class="nav-icon">▧</span><span>Academic Management</span></button>
+      <button class="nav-item" data-view="appointments"><span class="nav-icon">▣</span><span>Appointments</span></button>
+    </nav>
+    <div class="sidebar-bottom"><div class="sa-user"><span class="avatar">SA</span><span><b>Super Admin</b><small>System administrator</small></span></div><button class="logout" id="signOut"><span class="nav-icon">↪</span><span>Sign out</span></button></div>
+  </aside>
+  <main class="main">
+    <header class="topbar sa-topbar">
+      <div class="search-box"><label class="global-search"><span>⌕</span><input id="globalSearch" type="search" placeholder="Search accounts, student records..." aria-label="Search accounts"></label></div>
+      <div class="topbar-tools"><span class="sa-date" id="todayDate"></span><button class="who-btn" type="button" title="Super Admin profile"><span class="avatar">SA</span></button></div>
+    </header>
+    <div class="content" id="content" tabindex="-1"></div>
+  </main>
+</div>
+<div class="sa-toast" id="toast" role="status" aria-live="polite"></div>
+<div class="sa-modal-backdrop" id="modalBackdrop" hidden><section class="sa-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="panel-heading"><div><span class="eyebrow">SUPER ADMIN ACTION</span><h2 id="modalTitle">Create account</h2></div><button class="sa-close" id="closeModal" aria-label="Close">×</button></div><div id="modalBody"></div></section></div>
+<script src="superadmin.js"></script>
+</body>
+</html>
