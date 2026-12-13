@@ -1,1 +1,0 @@
-# SINTALA-updated
